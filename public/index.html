@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitSplit — one invoice, every collaborator paid on Stellar</title>
+<style>body{font-family:system-ui;margin:2rem auto;max-width:760px;padding:0 1rem;background:#0b1020;color:#e8ecf8}
+a{color:#8ab4ff}code{word-break:break-all}.card{background:#151c33;border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
+input{width:100%;padding:.6rem;border-radius:8px;border:1px solid #334;background:#0b1020;color:#fff}</style></head>
+<body><h1>🪐 OrbitSplit</h1>
+<p>One Stellar transaction pays every collaborator of an invoice at once — creator, editor,
+AI agent — split by basis points with exact stroop arithmetic. The invoice id rides in the
+memo, so anyone can re-verify the whole split from the transaction hash alone.</p>
+<div class="card"><h2>Verify a split</h2>
+<input id="h" placeholder="Paste a Stellar testnet transaction hash">
+<button onclick="verify()">Verify on Horizon</button><pre id="out"></pre></div>
+<div class="card"><h2>Demo receipt</h2><pre id="receipt">loading…</pre></div>
+<script>
+fetch('../receipt.json').then(r=>r.json()).then(r=>{
+ document.getElementById('receipt').textContent=JSON.stringify(r,null,2);
+ document.getElementById('h').value=r.transactionHash;});
+async function verify(){const h=document.getElementById('h').value.trim();
+ const tx=await(await fetch('https://horizon-testnet.stellar.org/transactions/'+h)).json();
+ const ops=await(await fetch('https://horizon-testnet.stellar.org/transactions/'+h+'/operations')).json();
+ const pays=ops._embedded.records.filter(o=>o.type==='payment')
+   .map(o=>o.amount+' XLM → '+o.to).join('\n');
+ document.getElementById('out').textContent=
+  'successful: '+tx.successful+'\nmemo (invoice): '+tx.memo+'\nledger: '+tx.ledger_attr+'\n'+pays;}
+</script></body></html>
