@@ -1,0 +1,51 @@
+{
+  "project": "OrbitSplit",
+  "network": "Stellar testnet",
+  "invoiceId": "INV-MY5BAKB2",
+  "totalXlm": "10",
+  "payer": "GCDR2T4SSESBZV3XNVD7TQC2FNZHGRY4QMFE6NNV4MHSCUZA53LQ23ZJ",
+  "splits": [
+    {
+      "name": "creator",
+      "bps": 7000,
+      "amountXlm": "7",
+      "to": "GABSTLTNYZY35WQVEF32EDRDFCFQBLUDJALQCFBGSZ337KN7CEIZZCB2"
+    },
+    {
+      "name": "editor",
+      "bps": 2000,
+      "amountXlm": "2",
+      "to": "GB5WXTJCXEL44L3QKRYFN2FGFN4O2FMF7B7G4PAL3ALGDVDPKSM6D57M"
+    },
+    {
+      "name": "ai-agent",
+      "bps": 1000,
+      "amountXlm": "1",
+      "to": "GCFEPT5HHZA7ZHWKCBAQEVXV7B4PVY2G7HLQQQB5IWBITG442ZQL3KAH"
+    }
+  ],
+  "transactionHash": "ee4c1c711d7f6dddf90aeffd6ed064d5e7d43546015fc43f79715302d71f6913",
+  "ledger": 6463975,
+  "memo": "INV-MY5BAKB2",
+  "successful": true,
+  "paymentsOnChain": [
+    {
+      "to": "GABSTLTNYZY35WQVEF32EDRDFCFQBLUDJALQCFBGSZ337KN7CEIZZCB2",
+      "amountXlm": "7.0000000",
+      "asset": "native"
+    },
+    {
+      "to": "GB5WXTJCXEL44L3QKRYFN2FGFN4O2FMF7B7G4PAL3ALGDVDPKSM6D57M",
+      "amountXlm": "2.0000000",
+      "asset": "native"
+    },
+    {
+      "to": "GCFEPT5HHZA7ZHWKCBAQEVXV7B4PVY2G7HLQQQB5IWBITG442ZQL3KAH",
+      "amountXlm": "1.0000000",
+      "asset": "native"
+    }
+  ],
+  "explorer": "https://stellar.expert/explorer/testnet/tx/ee4c1c711d7f6dddf90aeffd6ed064d5e7d43546015fc43f79715302d71f6913",
+  "horizon": "https://horizon-testnet.stellar.org/transactions/ee4c1c711d7f6dddf90aeffd6ed064d5e7d43546015fc43f79715302d71f6913",
+  "createdAt": "2026-12-27T03:52:15.578Z"
+}
